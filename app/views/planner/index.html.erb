@@ -1,0 +1,85 @@
+<section class="topbar card">
+  <div>
+    <p class="eyebrow">Study Buddy Planner</p>
+    <h1>Welcome back, Taylor 👋</h1>
+    <p class="muted">Your weekly plan auto-balances deadlines, priorities, and available time.</p>
+  </div>
+  <%= button_to 'Regenerate Schedule', generate_schedule_path, method: :post, class: 'primary-btn' %>
+</section>
+
+<section class="metrics-grid">
+  <article class="metric card">
+    <p class="metric-label">Tasks this week</p>
+    <h2><%= @tasks.size %></h2>
+  </article>
+  <article class="metric card">
+    <p class="metric-label">Sessions complete</p>
+    <h2><%= @completion[:completed] %>/<%= @completion[:total] %></h2>
+  </article>
+  <article class="metric card">
+    <p class="metric-label">Progress</p>
+    <h2><%= @completion[:percentage] %>%</h2>
+    <div class="progress-track">
+      <span style="width: <%= @completion[:percentage] %>%"></span>
+    </div>
+  </article>
+</section>
+
+<section class="planner-grid">
+  <article class="card">
+    <div class="card-head">
+      <h3>Tasks</h3>
+      <p class="muted">Sorted by due date + priority</p>
+    </div>
+    <ul class="task-list">
+      <% @tasks.each do |task| %>
+        <li>
+          <div>
+            <p class="task-title"><%= task.title %></p>
+            <p class="muted"><%= task.subject_name %> · Due <%= task.due_on.strftime('%b %d') %></p>
+          </div>
+          <div class="task-meta">
+            <span class="badge <%= priority_badge(task.priority) %>"><%= task.priority %></span>
+            <span class="hours"><%= task.estimated_hours %>h</span>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <h3>Weekly Schedule</h3>
+      <p class="muted">Tap a session to mark complete (demo)</p>
+    </div>
+    <ul class="session-list">
+      <% @sessions.each do |session| %>
+        <li>
+          <div>
+            <p class="task-title"><%= session.task.title %></p>
+            <p class="muted"><%= session.starts_at.strftime('%a %l:%M %p') %> - <%= session.ends_at.strftime('%l:%M %p') %></p>
+          </div>
+          <div class="session-meta">
+            <span class="badge <%= session_status_badge(session.status) %>"><%= session.status %></span>
+            <%= button_to 'Toggle', toggle_session_path(session.id), method: :patch, class: 'ghost-btn' %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <h3>Availability</h3>
+      <p class="muted">Editable blocks used by scheduler</p>
+    </div>
+    <ul class="availability-list">
+      <% @availability_slots.each do |slot| %>
+        <li>
+          <span><%= slot.day_name %></span>
+          <span><%= format('%02d:00', slot.start_hour) %> · <%= slot.duration_hours %>h</span>
+        </li>
+      <% end %>
+    </ul>
+  </article>
+</section>
