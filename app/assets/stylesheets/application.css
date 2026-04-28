@@ -1,0 +1,225 @@
+:root {
+  --bg: #f4f7fb;
+  --text: #0f172a;
+  --muted: #475569;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-soft: #e0e7ff;
+  --done: #0f766e;
+  --done-soft: #ccfbf1;
+  --warn: #9a3412;
+  --warn-soft: #ffedd5;
+  --low: #1d4ed8;
+  --low-soft: #dbeafe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 2rem auto;
+  padding: 0 1rem 2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px -22px rgba(15, 23, 42, 0.35);
+}
+
+.topbar {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1 {
+  margin-bottom: 0.35rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.metric {
+  padding: 1.1rem 1.2rem;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.progress-track {
+  margin-top: 0.6rem;
+  background: #e2e8f0;
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4f46e5);
+}
+
+.planner-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 0.8fr;
+  gap: 1rem;
+}
+
+.planner-grid .card {
+  padding: 1rem;
+}
+
+.card-head {
+  margin-bottom: 0.9rem;
+}
+
+.task-list,
+.session-list,
+.availability-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.task-list li,
+.session-list li,
+.availability-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #eef2ff;
+  border-radius: 12px;
+  padding: 0.72rem;
+  background: #fafbff;
+  gap: 0.5rem;
+}
+
+.task-title {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.priority-high {
+  color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.priority-medium {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.priority-low {
+  color: var(--low);
+  background: var(--low-soft);
+}
+
+.status-done {
+  color: var(--done);
+  background: var(--done-soft);
+}
+
+.status-planned {
+  color: #1e3a8a;
+  background: #dbeafe;
+}
+
+.primary-btn,
+.ghost-btn {
+  border: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.primary-btn {
+  padding: 0.7rem 1rem;
+  background: var(--primary);
+  color: white;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.05);
+}
+
+.ghost-btn {
+  padding: 0.45rem 0.75rem;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.hours {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.session-meta,
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 980px) {
+  .metrics-grid,
+  .planner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
